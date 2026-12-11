@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferias y Ofertas — Vecinos planificadores</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="segmento3">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">Ferias y Ofertas Locales</h1>
+          <p class="brand-subtitle">📅 Este Domingo • Distrito de San Miguel</p>
+        </div>
+        <span class="status-pill status-pill--light">✔ Precios verificados</span>
+      </div>
+
+      <!-- Navegación compartida entre los 3 segmentos -->
+      <nav class="segment-nav" aria-label="Selector de segmentos de usuario">
+        <a href="trabajadores_con_poco_tiempo.html" class="segment-tab">
+          1. Trabajadores con poco tiempo
+        </a>
+        <a href="adultos_mayores_bajo_manejo_digital.html" class="segment-tab">
+          2. Adultos mayores / Bajo manejo digital
+        </a>
+        <a href="vecinos_planificadores.html" class="segment-tab is-active" aria-current="page">
+          3. Vecinos planificadores
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <!-- Chips de Opciones / Filtros de planificación -->
+    <section aria-label="Filtros de exploración de ferias">
+      <div class="filter-chips" role="group" aria-label="Ordenar ferias por">
+        <button type="button" class="chip is-active" data-filter="cercania" aria-pressed="true">
+          📍 Cercanía
+        </button>
+        <button type="button" class="chip" data-filter="presupuesto" aria-pressed="false">
+          💰 Por Presupuesto
+        </button>
+        <button type="button" class="chip" data-filter="ofertas" aria-pressed="false">
+          🏷️ Ofertas Vigentes
+        </button>
+      </div>
+    </section>
+
+    <!-- Ficha previa de normas y facilidades (Revelación / Visibilidad) -->
+    <section class="fair-card" aria-labelledby="fair-title">
+      <div class="fair-header">
+        <div>
+          <h2 id="fair-title" class="card-title">Feria Dominical San Miguel</h2>
+          <p class="fair-distance" id="fair-distance-text">📍 A 600 m de tu ubicación • Av. La Marina cdra. 24</p>
+        </div>
+        <span class="badge-valid">✔ Vigente hasta hoy 2:00 PM</span>
+      </div>
+
+      <h3 class="rules-heading">Normas y facilidades del lugar (antes de salir):</h3>
+      <ul class="rules-grid">
+        <li class="rule-item rule-item--alert">
+          <span aria-hidden="true">🐾</span>
+          <span><strong>No mascotas</strong> (Ingreso restringido)</span>
+        </li>
+        <li class="rule-item">
+          <span aria-hidden="true">♻️</span>
+          <span><strong>Trae envases</strong> retornables</span>
+        </li>
+        <li class="rule-item">
+          <span aria-hidden="true">🅿️</span>
+          <span><strong>Estacionamiento</strong> disponible</span>
+        </li>
+        <li class="rule-item">
+          <span aria-hidden="true">💳</span>
+          <span><strong>Yape / Efectivo</strong> aceptados</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bloque de IA: Generador de listas por presupuesto y temporada -->
+    <section class="ai-card" aria-labelledby="ai-planner-title">
+      <div class="ai-header">
+        <span class="ai-badge">🤖 Sugerido por IA</span>
+        <button
+          type="button"
+          class="btn-link"
+          id="ai-planner-why-btn"
+          aria-expanded="false"
+          aria-controls="ai-planner-why-box"
+        >
+          ¿Por qué?
+        </button>
+      </div>
+
+      <h2 id="ai-planner-title" class="card-title">Asistente IA: Compra por Presupuesto y Temporada</h2>
+
+      <div id="ai-planner-why-box" class="ai-explanation" hidden>
+        <p><strong>Explicación de la IA:</strong> Combina productos de temporada con precios vigentes hoy en la feria para ajustarse exactamente al presupuesto que elijas sin pasarte.</p>
+      </div>
+
+      <!-- Control del usuario: Slider de presupuesto y selector de menú -->
+      <div class="planner-controls">
+        <div class="slider-header">
+          <label for="budget-slider"><strong>Presupuesto máximo:</strong></label>
+          <output id="budget-output" for="budget-slider" class="budget-value">S/ 50.00</output>
+        </div>
+        <input
+          type="range"
+          id="budget-slider"
+          min="20"
+          max="100"
+          step="5"
+          value="50"
+          class="budget-slider"
+        >
+
+        <div class="select-row">
+          <label for="menu-type-select"><strong>Estilo de menú:</strong></label>
+          <select id="menu-type-select" class="form-select">
+            <option value="familiar">Menú familiar de temporada</option>
+            <option value="saludable">Canasta ligera y verduras</option>
+            <option value="criollo">Almuerzo criollo dominical</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Lista generada por IA -->
+      <div class="generated-list-box">
+        <p class="helper-text">Lista sugerida dentro de tu presupuesto:</p>
+        <ul id="ai-generated-items" class="planner-items-list"></ul>
+        <p class="planner-total">
+          Total estimado: <strong id="ai-planner-total">S/ 47.00</strong>
+          <span id="ai-planner-saving" class="badge-open">Ahorras S/ 3.00</span>
+        </p>
+      </div>
+
+      <!-- Botones de control del usuario -->
+      <div class="action-row">
+        <button type="button" id="ai-swap-item-btn" class="btn btn-outline">
+          🔄 Cambiar producto
+        </button>
+        <button type="button" id="ai-save-list-btn" class="btn btn-accent">
+          Guardar lista (<span id="save-btn-total">S/ 47</span>)
+        </button>
+        <button type="button" id="ai-reset-list-btn" class="btn-link">
+          Restaurar original
+        </button>
+      </div>
+    </section>
+
+    <!-- Panel desplegable de Mapa de puestos -->
+    <section id="fair-map-panel" class="fair-card" hidden aria-labelledby="map-panel-title">
+      <div class="fair-header">
+        <h2 id="map-panel-title" class="card-title">🗺️ Mapa de puestos — Feria San Miguel</h2>
+        <button type="button" id="close-map-btn" class="btn-link">Cerrar mapa</button>
+      </div>
+      <div class="map-grid" role="img" aria-label="Croquis de zonas de la feria: Entrada, Verduras, Tubérculos, Lácteos y Estacionamiento">
+        <div class="map-zone">🚪 Entrada Principal (Control envases)</div>
+        <div class="map-zone">🥬 Zona A: Verduras y Frutas (Puestos 1–10)</div>
+        <div class="map-zone">🥔 Zona B: Tubérculos y Granos (Puestos 11–20)</div>
+        <div class="map-zone">🧀 Zona C: Lácteos y Quesos (Puestos 21–28)</div>
+        <div class="map-zone map-zone--parking">🅿️ Estacionamiento Vecinal (Av. La Marina)</div>
+      </div>
+    </section>
+
+    <!-- Barra de retroalimentación del sistema -->
+    <div id="planner-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <!-- Barra inferior fija: Ver Mapa + Compartir Lista con sello de vigencia -->
+  <footer class="sticky-footer">
+    <div class="container sticky-footer-inner">
+      <button type="button" id="toggle-map-btn" class="btn btn-secondary">
+        🗺️ Ver Mapa
+      </button>
+      <button type="button" id="share-list-btn" class="btn btn-accent">
+        📤 Compartir Lista (Con sello de vigencia)
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal accesible de confirmación / vista previa al compartir (Prevención de errores) -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <h2 id="dialog-title" class="dialog-title">Compartir lista con vigencia</h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel-btn" class="btn btn-outline">Cancelar</button>
+        <button type="button" id="dialog-accept-btn" class="btn btn-accent">Copiar y compartir</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Fácil — Adultos mayores y bajo manejo digital</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="segmento2" class="easy-mode">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">Mercado Fácil</h1>
+          <p class="brand-subtitle">Modo simple • Letras grandes y compra sin registro</p>
+        </div>
+        <button type="button" id="easy-help-btn" class="btn btn-light-solid">
+          📞 Pedir Ayuda
+        </button>
+      </div>
+
+      <!-- Navegación compartida entre los 3 segmentos -->
+      <nav class="segment-nav" aria-label="Selector de segmentos de usuario">
+        <a href="trabajadores_con_poco_tiempo.html" class="segment-tab">
+          1. Trabajadores con poco tiempo
+        </a>
+        <a href="adultos_mayores_bajo_manejo_digital.html" class="segment-tab is-active" aria-current="page">
+          2. Adultos mayores / Bajo manejo digital
+        </a>
+        <a href="vecinos_planificadores.html" class="segment-tab">
+          3. Vecinos planificadores
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <!-- Navegación enfocada del wireframe: máximo 2 botones grandes -->
+    <nav class="easy-tabs" aria-label="Pasos de compra fácil">
+      <button type="button" class="easy-tab is-active" data-easytab="productos" aria-pressed="true">
+        1. Elegir Productos
+      </button>
+      <button type="button" class="easy-tab" data-easytab="lista" aria-pressed="false">
+        2. Mi Lista (<span id="easy-list-count">2</span>)
+      </button>
+    </nav>
+
+    <!-- Vista 1: Elegir productos + Asistente por voz -->
+    <div id="easy-view-productos">
+      <!-- Bloque de IA: Interfaz Conversacional por Voz (VUI) con alternativa de texto -->
+      <section class="ai-card ai-card--easy" aria-labelledby="vui-title">
+        <div class="ai-header">
+          <span class="ai-badge">🤖 Sugerido por IA • Voz</span>
+          <button
+            type="button"
+            class="btn-link"
+            id="vui-why-btn"
+            aria-expanded="false"
+            aria-controls="vui-why-box"
+          >
+            ¿Por qué?
+          </button>
+        </div>
+
+        <div id="vui-why-box" class="ai-explanation" hidden>
+          <p><strong>Explicación de la IA:</strong> Permite dictar tus productos con tu voz para evitar menús complicados o teclados pequeños, pidiendo siempre tu confirmación antes de añadir nada.</p>
+        </div>
+
+        <div class="vui-center">
+          <button type="button" id="vui-mic-btn" class="mic-circle-btn" aria-label="Toca y di qué producto necesitas">
+            🎤
+          </button>
+          <h2 id="vui-title" class="easy-heading">Toca y di qué necesitas</h2>
+          <p class="helper-text">O escribe abajo lo que buscas (Ej. 1 kg de papa amarilla):</p>
+        </div>
+
+        <!-- Alternativa accesible de entrada de texto -->
+        <div class="vui-text-alt">
+          <label for="vui-text-input" class="sr-only">Escribe el producto que deseas</label>
+          <input
+            type="text"
+            id="vui-text-input"
+            class="search-input search-input--large"
+            placeholder="Ej. 1 kg de papa amarilla"
+          >
+          <button type="button" id="vui-text-submit" class="btn btn-secondary btn-large">
+            Dictar texto
+          </button>
+        </div>
+
+        <!-- Cuadro de transcripción y control explícito del usuario -->
+        <div id="vui-confirm-box" class="vui-transcript-box" aria-live="polite">
+          <p class="transcript-text" id="vui-transcript-text">
+            "Escuché: <strong>1 kg de papa amarilla (S/ 6.00)</strong>"
+          </p>
+          <div class="action-row action-row--center">
+            <button type="button" id="vui-accept-btn" class="btn btn-secondary btn-large">
+              ✔ Sí, añadir
+            </button>
+            <button type="button" id="vui-reject-btn" class="btn btn-danger btn-large">
+              ✖ Cancelar
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banner persistente de retroalimentación clara (evita doble clic) -->
+      <div id="easy-feedback-banner" class="feedback-banner feedback-banner--persistent" role="status" aria-live="polite">
+        ✔ ¡Listo! Puedes tocar cualquier botón grande para añadir productos.
+      </div>
+
+      <!-- Catálogo simplificado con alto contraste y letra grande -->
+      <section aria-labelledby="easy-catalog-title" class="easy-products-list">
+        <h2 id="easy-catalog-title" class="section-heading">Productos frescos del día</h2>
+
+        <article class="easy-product-card">
+          <div class="easy-product-info">
+            <h3 class="easy-product-title">Tomate Italiano (1 kg)</h3>
+            <p class="easy-product-desc">Fresco de chacra • Puesto #05</p>
+            <p class="easy-product-price">S/ 4.50</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-accent btn-xlarge easy-add-btn"
+            data-id="e1"
+            data-title="Tomate Italiano (1 kg)"
+            data-price="4.50"
+          >
+            + AÑADIR
+          </button>
+        </article>
+
+        <article class="easy-product-card">
+          <div class="easy-product-info">
+            <h3 class="easy-product-title">Papa Amarilla (1 kg)</h3>
+            <p class="easy-product-desc">Seleccionada • Puesto #08</p>
+            <p class="easy-product-price">S/ 6.00</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-accent btn-xlarge easy-add-btn"
+            data-id="e2"
+            data-title="Papa Amarilla (1 kg)"
+            data-price="6.00"
+          >
+            + AÑADIR
+          </button>
+        </article>
+
+        <article class="easy-product-card">
+          <div class="easy-product-info">
+            <h3 class="easy-product-title">Pechuga de Pollo (1 kg)</h3>
+            <p class="easy-product-desc">Corte limpio • Puesto #12</p>
+            <p class="easy-product-price">S/ 14.00</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-accent btn-xlarge easy-add-btn"
+            data-id="e3"
+            data-title="Pechuga de Pollo (1 kg)"
+            data-price="14.00"
+          >
+            + AÑADIR
+          </button>
+        </article>
+      </section>
+    </div>
+
+    <!-- Vista 2: Mi Lista simplificada -->
+    <section id="easy-view-lista" class="order-view" hidden aria-labelledby="easy-list-heading">
+      <h2 id="easy-list-heading" class="section-heading">Tu lista de compras (Sin registro)</h2>
+      <ul id="easy-cart-list" class="cart-list cart-list--large"></ul>
+      <div class="order-summary-box">
+        <p class="easy-total-line">Total a pagar: <strong id="easy-view-total">S/ 12.50</strong></p>
+        <p class="helper-text">Pagas en efectivo o tarjeta cuando recibas tu pedido.</p>
+        <div class="action-row">
+          <button type="button" id="easy-guest-checkout-btn" class="btn btn-accent btn-xlarge">
+            Confirmar pedido sin registro
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Barra inferior fija: Total en letra grande + Pedir sin registro -->
+  <footer class="sticky-footer">
+    <div class="container sticky-footer-inner">
+      <div>
+        <span class="footer-label">Total actual:</span>
+        <strong class="easy-footer-total" id="easy-footer-total">S/ 12.50</strong>
+      </div>
+      <button type="button" id="easy-footer-order-btn" class="btn btn-accent btn-large">
+        PEDIR SIN REGISTRO
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal accesible de confirmación (Prevención de errores) -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <h2 id="dialog-title" class="dialog-title">Confirmar pedido</h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel-btn" class="btn btn-outline btn-large">No, volver</button>
+        <button type="button" id="dialog-accept-btn" class="btn btn-accent btn-large">Sí, confirmar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>

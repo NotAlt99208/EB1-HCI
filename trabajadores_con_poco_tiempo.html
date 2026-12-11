@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vivo — Trabajadores con poco tiempo (Compra Rápida)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="segmento1">
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-row">
+        <div>
+          <h1 class="brand-title">Mercado Vivo</h1>
+          <p class="brand-subtitle">📍 En tu ruta a casa • Lima</p>
+        </div>
+        <span class="status-pill status-pill--light" aria-live="polite">● Puestos abiertos ahora</span>
+      </div>
+
+      <!-- Navegación compartida entre los 3 segmentos -->
+      <nav class="segment-nav" aria-label="Selector de segmentos de usuario">
+        <a href="trabajadores_con_poco_tiempo.html" class="segment-tab is-active" aria-current="page">
+          1. Trabajadores con poco tiempo
+        </a>
+        <a href="adultos_mayores_bajo_manejo_digital.html" class="segment-tab">
+          2. Adultos mayores / Bajo manejo digital
+        </a>
+        <a href="vecinos_planificadores.html" class="segment-tab">
+          3. Vecinos planificadores
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-layout">
+    <!-- Buscador rápido con placeholder con ejemplo y alternativa de voz -->
+    <section class="search-section" aria-label="Búsqueda rápida de productos">
+      <form id="quick-search-form" class="search-bar" role="search">
+        <label for="quick-search-input" class="sr-only">Buscar productos frescos</label>
+        <input
+          type="search"
+          id="quick-search-input"
+          class="search-input"
+          placeholder="Ej. Pollo, verduras, papa amarilla..."
+          autocomplete="off"
+        >
+        <button
+          type="button"
+          id="quick-voice-btn"
+          class="icon-btn"
+          aria-label="Dictar búsqueda por voz"
+          title="Dictar búsqueda por voz"
+        >
+          🎤
+        </button>
+        <button type="submit" class="btn btn-secondary">Buscar</button>
+      </form>
+      <p id="search-feedback" class="helper-text" aria-live="polite"></p>
+    </section>
+
+    <!-- Navegación enfocada del wireframe (3 pestañas) -->
+    <nav class="sub-tabs" aria-label="Vistas de compra rápida">
+      <button type="button" class="sub-tab is-active" data-subtab="abierto" aria-pressed="true">
+        Abierto ahora
+      </button>
+      <button type="button" class="sub-tab" data-subtab="retiro" aria-pressed="false">
+        Retiro rápido
+      </button>
+      <button type="button" class="sub-tab" data-subtab="pedido" aria-pressed="false">
+        Mi pedido (<span id="tab-cart-count">2</span>)
+      </button>
+    </nav>
+
+    <!-- Vista 1 y 2: Catálogo abierto ahora / retiro rápido -->
+    <div id="view-catalogo">
+      <!-- Bloque de IA: Recomendador predictivo en ruta -->
+      <section id="ai-route-card" class="ai-card" aria-labelledby="ai-route-title">
+        <div class="ai-header">
+          <span class="ai-badge">🤖 Sugerido por IA</span>
+          <button
+            type="button"
+            class="btn-link"
+            id="ai-route-why-btn"
+            aria-expanded="false"
+            aria-controls="ai-route-why-box"
+          >
+            ¿Por qué?
+          </button>
+        </div>
+
+        <h2 id="ai-route-title" class="card-title">Sugerencia en ruta: Puesto Doña Rosa</h2>
+        <p class="status-inline status-warning">⏱ Cierra en 35 min • A 2 cuadras de tu ruta</p>
+        <p class="card-desc">Combo cena rápida: Pechuga trozada (500g) + Verduras picadas — <strong>S/ 15.00</strong></p>
+
+        <div id="ai-route-why-box" class="ai-explanation" hidden>
+          <p><strong>Explicación de la IA:</strong> Detectamos que son más de las 7:00 PM, estás cerca del mercado y sueles comprar ingredientes para cenas rápidas de menos de 15 minutos antes del cierre.</p>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="ai-route-accept" class="btn btn-accent">
+            + Añadir todo
+          </button>
+          <button type="button" id="ai-route-edit" class="btn btn-outline">
+            Editar combo
+          </button>
+          <button type="button" id="ai-route-reject" class="btn-link text-danger">
+            Ocultar sugerencia
+          </button>
+        </div>
+
+        <!-- Panel de edición controlado por el usuario -->
+        <div id="ai-route-edit-panel" class="inline-panel" hidden>
+          <p class="panel-label">Personaliza tu sugerencia antes de añadir:</p>
+          <label class="checkbox-row">
+            <input type="checkbox" id="combo-item-1" checked> Pechuga trozada 500g (S/ 10.00)
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="combo-item-2" checked> Verduras picadas para saltear (S/ 5.00)
+          </label>
+          <button type="button" id="ai-route-confirm-edit" class="btn btn-secondary btn-sm">
+            Confirmar selección
+          </button>
+        </div>
+      </section>
+
+      <!-- Listado de productos con visibilidad de estado y ejemplos de uso -->
+      <section aria-labelledby="products-heading" class="products-list">
+        <h2 id="products-heading" class="section-heading">Puestos abiertos en tu camino</h2>
+
+        <article class="product-card" data-name="pack saltado criollo pollo verduras" data-retiro="true">
+          <div class="product-meta">
+            <span class="badge-open">● Abierto • Cierra 8:00 PM</span>
+            <span class="badge-tag">Retiro en 5 min</span>
+          </div>
+          <h3 class="product-title">Pack Saltado Criollo (500g)</h3>
+          <p class="product-example">Ej. Listo para cocinar en 10 min • Puesto #14</p>
+          <div class="product-footer">
+            <span class="price">S/ 12.00</span>
+            <button
+              type="button"
+              class="btn btn-accent add-to-cart-btn"
+              data-id="p1"
+              data-title="Pack Saltado Criollo (500g)"
+              data-price="12.00"
+            >
+              + Añadir
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="papa amarilla lavada tuberculos" data-retiro="true">
+          <div class="product-meta">
+            <span class="badge-open">● Abierto • Cierra 8:30 PM</span>
+            <span class="badge-tag">Retiro en 3 min</span>
+          </div>
+          <h3 class="product-title">Papa Amarilla Lavada (1 kg)</h3>
+          <p class="product-example">Ej. Ideal para puré o sancochado rápido • Puesto #08</p>
+          <div class="product-footer">
+            <span class="price">S/ 6.00</span>
+            <button
+              type="button"
+              class="btn btn-accent add-to-cart-btn"
+              data-id="p2"
+              data-title="Papa Amarilla Lavada (1 kg)"
+              data-price="6.00"
+            >
+              + Añadir
+            </button>
+          </div>
+        </article>
+
+        <article class="product-card" data-name="filete trucha fresca pescado" data-retiro="false">
+          <div class="product-meta">
+            <span class="badge-closing">● Cierra en 10 min • 7:45 PM</span>
+            <span class="badge-tag">Solo en puesto</span>
+          </div>
+          <h3 class="product-title">Filete de Trucha Fresca (400g)</h3>
+          <p class="product-example">Ej. Sin espinas, listo para plancha • Puesto #21</p>
+          <div class="product-footer">
+            <span class="price">S/ 14.50</span>
+            <button
+              type="button"
+              class="btn btn-accent add-to-cart-btn"
+              data-id="p3"
+              data-title="Filete de Trucha Fresca (400g)"
+              data-price="14.50"
+            >
+              + Añadir
+            </button>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Vista 3: Mi pedido (oculto por defecto hasta tocar pestaña o botón) -->
+    <section id="view-pedido" class="order-view" hidden aria-labelledby="order-view-title">
+      <h2 id="order-view-title" class="section-heading">Resumen de tu pedido rápido</h2>
+      <ul id="cart-items-list" class="cart-list"></ul>
+      <div class="order-summary-box">
+        <p><strong>Total a pagar al recoger:</strong> <span id="view-cart-total">S/ 18.00</span></p>
+        <p class="helper-text">Punto de entrega: Puerta Principal — Módulo Retiro Rápido.</p>
+        <div class="action-row">
+          <button type="button" id="confirm-pickup-btn" class="btn btn-accent">
+            Confirmar pedido para recoger
+          </button>
+          <button type="button" id="clear-cart-btn" class="btn btn-outline text-danger">
+            Vaciar lista
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensaje global de retroalimentación del sistema -->
+    <div id="toast-feedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <!-- Barra inferior fija del wireframe (Reconocer antes que recordar) -->
+  <footer class="sticky-footer">
+    <div class="container sticky-footer-inner">
+      <div>
+        <span class="footer-label">Tu lista actual:</span>
+        <strong id="footer-cart-summary">2 prod. • S/ 18.00</strong>
+      </div>
+      <button type="button" id="footer-pickup-btn" class="btn btn-accent">
+        Pedir para recoger
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal accesible de confirmación (Prevención de errores) -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-content">
+      <h2 id="dialog-title" class="dialog-title">Confirmar acción</h2>
+      <p id="dialog-message" class="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" id="dialog-cancel-btn" class="btn btn-outline">Cancelar</button>
+        <button type="button" id="dialog-accept-btn" class="btn btn-accent">Confirmar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>
